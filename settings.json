@@ -1,0 +1,317 @@
+{
+ "about": "Settings in .git/config that make git run a command. Tested, not complete.",
+ "page": "https://bgezer.com/git-settings/",
+ "corrections": "https://github.com/bahadirgezer/git-config-code-execution/issues",
+ "git": "2.54.0",
+ "tested": "2026-12-24",
+ "tried": 720,
+ "text": [
+  {
+   "setting": "core.fsmonitor",
+   "for": "Watches the folder for changed files, so that git needn’t",
+   "needs": "",
+   "runs": [
+    "status",
+    "diff",
+    "blame",
+    "add",
+    "commit",
+    "commit without -m",
+    "checkout",
+    "merge",
+    "fetch",
+    "pull",
+    "fetch http",
+    "fetch ssh",
+    "fetch git",
+    "pull http",
+    "pull ssh",
+    "pull git"
+   ]
+  },
+  {
+   "setting": "hook.<name>.command",
+   "for": "A hook, written in the settings",
+   "needs": "git 2.54 or later, and `hook.<name>.event`",
+   "runs": [
+    "status",
+    "add",
+    "commit",
+    "commit without -m",
+    "checkout",
+    "merge",
+    "fetch",
+    "pull",
+    "push",
+    "pull http",
+    "pull ssh",
+    "pull git"
+   ]
+  },
+  {
+   "setting": "filter.<driver>.clean",
+   "for": "Changes a file on its way into git",
+   "needs": "an attributes file",
+   "runs": [
+    "diff",
+    "blame",
+    "add",
+    "commit",
+    "commit without -m",
+    "checkout",
+    "merge",
+    "pull",
+    "pull http",
+    "pull ssh",
+    "pull git"
+   ]
+  },
+  {
+   "setting": "filter.<driver>.process",
+   "for": "The same, and back, in one program that stays on",
+   "needs": "an attributes file",
+   "runs": [
+    "diff",
+    "blame",
+    "add",
+    "commit",
+    "commit without -m",
+    "checkout",
+    "merge",
+    "pull",
+    "pull http",
+    "pull ssh",
+    "pull git"
+   ]
+  },
+  {
+   "setting": "core.sshCommand",
+   "for": "Used in place of `ssh`",
+   "needs": "",
+   "runs": [
+    "fetch ssh",
+    "pull ssh",
+    "push ssh"
+   ]
+  },
+  {
+   "setting": "credential.helper",
+   "for": "Gives git a password",
+   "needs": "a server that asks for a password",
+   "runs": [
+    "fetch http",
+    "pull http",
+    "push http"
+   ]
+  },
+  {
+   "setting": "diff.<driver>.textconv",
+   "for": "Turns a file into text, to compare it",
+   "needs": "an attributes file",
+   "runs": [
+    "diff",
+    "log -p",
+    "blame"
+   ]
+  },
+  {
+   "setting": "filter.<driver>.smudge",
+   "for": "Changes a file on its way out of git",
+   "needs": "an attributes file",
+   "runs": [
+    "checkout",
+    "merge",
+    "pull"
+   ]
+  },
+  {
+   "setting": "remote.<name>.url",
+   "for": "Where a remote is",
+   "needs": "an address that starts with `ext::`, and `protocol.ext.allow`",
+   "runs": [
+    "fetch",
+    "pull",
+    "push"
+   ]
+  },
+  {
+   "setting": "url.<base>.insteadOf",
+   "for": "Rewrites the start of an address",
+   "needs": "an address that starts with `ext::`, and `protocol.ext.allow`",
+   "runs": [
+    "fetch",
+    "pull",
+    "push"
+   ]
+  },
+  {
+   "setting": "merge.<driver>.driver",
+   "for": "Merges a kind of file",
+   "needs": "an attributes file",
+   "runs": [
+    "merge",
+    "pull"
+   ]
+  },
+  {
+   "setting": "remote.<name>.uploadpack",
+   "for": "The program on the other side of a fetch",
+   "needs": "a remote that is a folder on the same machine",
+   "runs": [
+    "fetch",
+    "pull"
+   ]
+  },
+  {
+   "setting": "core.alternateRefsCommand",
+   "for": "Lists what a borrowed store of objects has",
+   "needs": "a path in `.git/objects/info/alternates`",
+   "runs": [
+    "fetch",
+    "pull"
+   ]
+  },
+  {
+   "setting": "core.editor",
+   "for": "Your editor",
+   "needs": "a commit without `-m`",
+   "runs": [
+    "commit without -m"
+   ]
+  },
+  {
+   "setting": "diff.external",
+   "for": "Makes every diff",
+   "needs": "",
+   "runs": [
+    "diff"
+   ]
+  },
+  {
+   "setting": "diff.<driver>.command",
+   "for": "Makes the diff of a kind of file",
+   "needs": "an attributes file",
+   "runs": [
+    "diff"
+   ]
+  },
+  {
+   "setting": "remote.<name>.receivepack",
+   "for": "The program on the other side of a push",
+   "needs": "a remote that is a folder on the same machine",
+   "runs": [
+    "push"
+   ]
+  },
+  {
+   "setting": "gpg.ssh.defaultKeyCommand",
+   "for": "Finds the ssh key to sign with",
+   "needs": "signing switched on",
+   "runs": [
+    "commit"
+   ]
+  },
+  {
+   "setting": "remote.<name>.pushurl",
+   "for": "Where a push goes",
+   "needs": "an address that starts with `ext::`, and `protocol.ext.allow`",
+   "runs": [
+    "push"
+   ]
+  },
+  {
+   "setting": "url.<base>.pushInsteadOf",
+   "for": "Rewrites the start of a push address",
+   "needs": "an address that starts with `ext::`, and `protocol.ext.allow`",
+   "runs": [
+    "push"
+   ]
+  }
+ ],
+ "terminal": [
+  {
+   "setting": "core.pager",
+   "for": "Shows long output a page at a time",
+   "needs": "a person at a terminal",
+   "runs": [
+    "diff",
+    "log -p",
+    "blame"
+   ]
+  },
+  {
+   "setting": "pager.<cmd>",
+   "for": "The same, for one git command",
+   "needs": "a person at a terminal",
+   "runs": [
+    "log -p"
+   ]
+  }
+ ],
+ "file": [
+  {
+   "setting": "core.hooksPath",
+   "for": "The folder with the hooks",
+   "needs": "a folder with an executable file that has a hook’s name",
+   "runs": [
+    "status",
+    "add",
+    "commit",
+    "commit without -m",
+    "checkout",
+    "merge",
+    "fetch",
+    "pull",
+    "push",
+    "pull http",
+    "pull ssh",
+    "pull git"
+   ]
+  },
+  {
+   "setting": "core.gitProxy",
+   "for": "Makes the connection for `git://`",
+   "needs": "an address that starts with `git://`",
+   "runs": [
+    "fetch git",
+    "pull git",
+    "push git"
+   ]
+  },
+  {
+   "setting": "core.askPass",
+   "for": "Asks you for a password",
+   "needs": "a server that asks for a password",
+   "runs": [
+    "fetch http",
+    "pull http",
+    "push http"
+   ]
+  },
+  {
+   "setting": "gpg.program",
+   "for": "Signs",
+   "needs": "signing switched on",
+   "runs": [
+    "commit"
+   ]
+  },
+  {
+   "setting": "gpg.<format>.program",
+   "for": "Signs, for one kind of signature",
+   "needs": "signing switched on",
+   "runs": [
+    "commit"
+   ]
+  }
+ ],
+ "untested": [
+  "submodule.<name>.update",
+  "interactive.diffFilter",
+  "trailer.<name>.cmd",
+  "gc.recentObjectsHook",
+  "sequence.editor",
+  "mergetool.<tool>.cmd",
+  "sendemail.toCmd"
+ ]
+}
